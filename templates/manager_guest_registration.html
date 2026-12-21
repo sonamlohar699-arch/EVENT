@@ -1,0 +1,10 @@
+{{top}}
+<div class="card p-4 mx-auto" style="max-width:420px"><h1>Register</h1>
+<form method="post">{{csrf}}
+<input class="form-control mb-2" name="username" placeholder="Username" required>
+<input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+<input class="form-control mb-2" type="password" name="password" placeholder="Password (6+ characters)" minlength="6" required>
+<select class="form-select mb-2" name="role"><option value="guest">Guest</option><option value="manager">Manager</option></select>
+<input class="form-control mb-3" name="code" placeholder="Manager code (managers only)">
+<button class="btn btn-primary w-100">Create account</button></form></div>
+{{bottom}}

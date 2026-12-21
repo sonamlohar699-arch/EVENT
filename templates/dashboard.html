@@ -1,0 +1,15 @@
+{{top}}
+<h1>Dashboard</h1>
+<div class="row g-3 mb-3">{% for k,n in status.items() %}
+<div class="col-6 col-md-3"><div class="card p-3"><b class="fs-3">{{n}}</b>{{k}}</div></div>{% endfor %}</div>
+<div class="row g-3"><div class="col-md-4"><div class="card p-3"><canvas id="a"></canvas></div></div>
+<div class="col-md-8"><div class="card p-3"><canvas id="b"></canvas></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('a'),{type:'doughnut',data:{labels:{{status.keys()|list|tojson}},
+ datasets:[{data:{{status.values()|list|tojson}},backgroundColor:['#adb5bd','#f2a900','#2a9d6f','#d1495b']}]}});
+new Chart(document.getElementById('b'),{type:'bar',data:{labels:{{names|tojson}},datasets:[
+ {label:'Budget',data:{{budgets|tojson}},backgroundColor:'#2b2350'},
+ {label:'Cost',data:{{totals|tojson}},backgroundColor:'#f2a900'}]}});
+</script>
+{{bottom}}

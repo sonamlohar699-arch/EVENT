@@ -1,0 +1,7 @@
+{{top}}
+<div class="p-5 rounded-3 text-white" style="background:#2b2350">
+  <h2 class="display-5 fw-bold">Plan the event. See the price. Then say yes.</h2>
+  <p class="lead">Guests set the plan and budget, managers quote the costs.</p>
+  <a class="btn btn-warning btn-lg" href="{{url_for('add_event') if session.role=='guest' else url_for('dashboard') if session.uid else url_for('register')}}">Get started</a>
+</div>
+{{bottom}}

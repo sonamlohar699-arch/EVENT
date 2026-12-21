@@ -1,0 +1,11 @@
+{{top}}
+<div class="card p-4" style="max-width:560px"><h1>{{'Edit' if e else 'Add'}} event</h1>
+<form method="post">{{csrf}}
+<input class="form-control mb-2" name="title" placeholder="Title" value="{{e.title if e}}" required>
+<select class="form-select mb-2" name="type">{% for t in ['Wedding','Birthday','Conference','Other'] %}
+<option {{'selected' if e and e.type==t}}>{{t}}</option>{% endfor %}</select>
+<input class="form-control mb-2" type="date" name="date" value="{{e.date if e}}" required>
+<input class="form-control mb-2" name="venue" placeholder="Venue" value="{{e.venue if e}}" required>
+<input class="form-control mb-3" type="number" min="1" name="guests" placeholder="Number of attendees" value="{{e.guests if e}}" required>
+<button class="btn btn-primary">Save event</button></form></div>
+{{bottom}}

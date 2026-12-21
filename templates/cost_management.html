@@ -1,0 +1,24 @@
+{{top}}
+<h1>Cost management</h1>
+<div class="row g-3"><div class="col-lg-7"><div class="card p-3">
+<form class="mb-3"><select class="form-select" name="event" onchange="this.form.submit()"><option value="">Select an event</option>
+{% for e in events %}<option value="{{e.id}}" {{'selected' if e.id==eid}}>{{e.title}} ({{e.status}}, budget ₹{{e.budget}}, cost ₹{{e.total}})</option>{% endfor %}</select></form>
+{% if eid %}<form method="post" class="row g-2 mb-3">{{csrf}}<input type="hidden" name="action" value="cost_save"><input type="hidden" name="id" value="{{cost.id if cost}}">
+<div class="col-md-5"><input class="form-control" name="item" list="items" placeholder="Item" value="{{cost.item if cost}}" required>
+<datalist id="items">{% for p in prices %}<option value="{{p.item}}">{% endfor %}</datalist></div>
+<div class="col-md-2"><input class="form-control" type="number" min="1" name="qty" placeholder="Qty" value="{{cost.qty if cost else 1}}" required></div>
+<div class="col-md-3"><input class="form-control" type="number" min="0" step="0.01" name="price" placeholder="List price" value="{{cost.unit_price if cost}}"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div></form>
+<table class="table">{% for c in costs %}<tr><td>{{c.item}}</td><td>{{c.qty}} × ₹{{c.unit_price}}</td><td class="text-end">
+<a class="btn btn-sm btn-link" href="{{url_for('cost_management',event=eid,edit=c.id)}}">Edit</a>
+<form class="d-inline" method="post">{{csrf}}<input type="hidden" name="id" value="{{c.id}}"><button class="btn btn-sm btn-outline-danger" name="action" value="cost_delete">Delete</button></form></td></tr>
+{% else %}<tr><td>No costs yet. Add one to send a quote.</td></tr>{% endfor %}</table>{% endif %}</div></div>
+<div class="col-lg-5"><div class="card p-3"><h2 class="h5">Price list</h2>
+<form method="post" class="input-group mb-3">{{csrf}}<input type="hidden" name="action" value="price_save"><input type="hidden" name="id" value="{{price.id if price}}">
+<input class="form-control" name="item" placeholder="Item" value="{{price.item if price}}" required>
+<input class="form-control" type="number" min="0" step="0.01" name="price" placeholder="₹" value="{{price.price if price}}" required>
+<button class="btn btn-primary">Save</button></form>
+<table class="table">{% for p in prices %}<tr><td>{{p.item}}</td><td>₹{{p.price}}</td><td class="text-end">
+<a class="btn btn-sm btn-link" href="{{url_for('cost_management',event=eid,price=p.id)}}">Edit</a>
+<form class="d-inline" method="post">{{csrf}}<input type="hidden" name="id" value="{{p.id}}"><button class="btn btn-sm btn-outline-danger" name="action" value="price_delete">Delete</button></form></td></tr>{% endfor %}</table></div></div></div>
+{{bottom}}

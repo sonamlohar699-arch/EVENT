@@ -1,0 +1,8 @@
+{{top}}
+<div class="card p-4 mx-auto" style="max-width:640px"><h1>Ask about your events</h1>
+<form><select class="form-select mb-2" name="q">{% for k,v in questions.items() %}<option value="{{k}}" {{'selected' if k==key}}>{{v}}</option>{% endfor %}</select>
+<select class="form-select mb-3" name="event"><option value="">No event selected</option>
+{% for e in events %}<option value="{{e.id}}" {{'selected' if e.id==eid}}>{{e.title}}</option>{% endfor %}</select>
+<button class="btn btn-primary">Get answer</button></form>
+{% if ans %}<ul class="list-group mt-3">{% for a in ans %}<li class="list-group-item">{{a}}</li>{% endfor %}</ul>{% endif %}</div>
+{{bottom}}

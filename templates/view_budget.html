@@ -1,0 +1,12 @@
+{{top}}
+<h1>Budgets</h1>
+<form class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="q" value="{{s}}" placeholder="Search events"></div>
+<div class="col-md-3"><select class="form-select" name="status"><option value="">All budgets</option>
+{% for x in filters %}<option {{'selected' if x==f}}>{{x}}</option>{% endfor %}</select></div>
+<div class="col-md-3"><button class="btn btn-primary">Search</button></div></form>
+<div class="table-responsive card"><table class="table mb-0"><tr><th>Event</th><th>Guest</th><th>Budget</th><th>Cost</th><th>Balance</th></tr>
+{% for e in rows %}<tr><td>{{e.title}}</td><td>{{e.owner}}</td><td>₹{{'%.2f'|format(e.budget)}}</td><td>₹{{'%.2f'|format(e.total)}}</td>
+<td class="{{'text-danger' if e.total>e.budget else 'text-success'}}">₹{{'%.2f'|format(e.budget-e.total)}}</td></tr>
+{% else %}<tr><td colspan="5">No budgets found.</td></tr>{% endfor %}</table></div>
+<div class="mt-3">{{pager}}</div>
+{{bottom}}
